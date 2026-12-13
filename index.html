@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>WEATHER DASHBOARD</h1>
+    <main class = "container">
+        <section class="search-section">
+    <form id="weather-form">
+        <label for="city-input">Enter Your City</label>
+
+        <input
+            type="text"
+            id="city-input"
+            placeholder="Search your city..."
+        >
+
+        <button type="submit">Search</button>
+    </form>
+</section>
+    </main>
+
+
+    <section class="current-weather">
+        <h2>Current Weather </h2>
+        <div class="weather-card">
+            <div class="weather-info">
+                <h3 class="city-name">Hyderabad</h3>
+                <p class="weather-condition">Summer☀️</p>
+                <p class="current-temp">32°C</p>
+
+            </div>
+            <div class="weather-details">
+                 <p>💨 Wind Speed: 12 km/h</p>
+
+            <p>💧 Humidity: 45%</
+
+            </div>
+
+        </div>
+    </section>
+
+
+<section class="forecast-section">
+
+    <h2>7-Day Weather Forecast</h2>
+
+    <div class="forecast-container">
+
+        <div class="forecast-card">
+            <h3>Monday</h3>
+            <p>☀️</p>
+            <p class="max-temp">32°C</p>
+            <p class="min-temp">24°C</p>
+        </div>
+
+        <div class="forecast-card">
+            <h3>Tuesday</h3>
+            <p>☁️</p>
+            <p class="max-temp">30°C</p>
+            <p class="min-temp">23°C</p>
+        </div>
+
+        <div class="forecast-card">
+            <h3>Wednesday</h3>
+            <p>🌧️</p>
+            <p class="max-temp">28°C</p>
+            <p class="min-temp">22°C</p>
+        </div>
+
+        <div class="forecast-card">
+            <h3>Thursday</h3>
+            <p>⛅</p>
+            <p class="max-temp">31°C</p>
+            <p class="min-temp">24°C</p>
+        </div>
+
+        <div class="forecast-card">
+            <h3>Friday</h3>
+            <p>☀️</p>
+            <p class="max-temp">33°C</p>
+            <p class="min-temp">25°C</p>
+        </div>
+
+        <div class="forecast-card">
+            <h3>Saturday</h3>
+            <p>🌦️</p>
+            <p class="max-temp">29°C</p>
+            <p class="min-temp">22°C</p>
+        </div>
+
+        <div class="forecast-card">
+            <h3>Sunday</h3>
+            <p>🌤️</p>
+            <p class="max-temp">30°C</p>
+            <p class="min-temp">23°C</p>
+        </div>
+
+    </div>
+
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
