@@ -1,109 +1,239 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Weather Dashboard</title>
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Real-time weather dashboard with favourite cities and a 7-day forecast.">
+
+    <title>Weather Dashboard | Harshith</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-    <h1>WEATHER DASHBOARD</h1>
-    <main class = "container">
+
+    <!-- HEADER -->
+
+    <header>
+        <h1>🌤️ WEATHER DASHBOARD</h1>
+        <p>Real-time weather updates for your city</p>
+    </header>
+
+    <main class="container">
+
+        <!-- SEARCH SECTION -->
+
         <section class="search-section">
-    <form id="weather-form">
-        <label for="city-input">Enter Your City</label>
 
-        <input
-            type="text"
-            id="city-input"
-            placeholder="Search your city..."
-        >
+            <form id="weather-form">
 
-        <button type="submit">Search</button>
-    </form>
-</section>
+                <label for="city-input">
+                    Enter Your City
+                </label>
+
+                <div class="search-box">
+
+                    <input
+                        type="text"
+                        id="city-input"
+                        placeholder="Search any city..."
+                        autocomplete="off"
+                        required
+                    >
+
+                    <button type="submit" id="search-btn">
+                        Search
+                    </button>
+
+                </div>
+
+            </form>
+
+            <button
+                type="button"
+                id="location-btn"
+                class="location-btn">
+
+                📍 Use My Location
+
+            </button>
+
+        </section>
+
+        <!-- FAVOURITE CITIES -->
+
+        <section class="favorites-section">
+
+            <div class="favorites-heading">
+
+                <h2>❤️ Favourite Cities</h2>
+
+                <span id="favorites-count">
+                    0 Saved
+                </span>
+
+            </div>
+
+            <div
+                id="favorites-container"
+                class="favorites-container"
+                aria-label="Saved favourite cities">
+
+                <!-- JavaScript generates favourite city chips -->
+
+            </div>
+
+            <p id="favorites-empty">
+                No favourite cities yet. Search a city and save it!
+            </p>
+
+        </section>
+
+        <!-- STATUS MESSAGE -->
+
+        <div
+            id="status-message"
+            class="status-message"
+            role="status"
+            aria-live="polite"
+            hidden>
+        </div>
+
+        <!-- CURRENT WEATHER -->
+
+        <section class="current-weather">
+
+            <div class="section-heading">
+
+                <h2>Current Weather</h2>
+
+                <!-- TEMPERATURE TOGGLE -->
+
+                <div class="temperature-toggle">
+
+                    <button
+                        type="button"
+                        id="celsius-btn"
+                        class="active"
+                        aria-pressed="true">
+
+                        °C
+
+                    </button>
+
+                    <button
+                        type="button"
+                        id="fahrenheit-btn"
+                        aria-pressed="false">
+
+                        °F
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- WEATHER CARD -->
+
+            <div class="weather-card">
+
+                <div class="weather-info">
+
+                    <div class="city-title-row">
+
+                        <h3 class="city-name">
+                            Search a city
+                        </h3>
+
+                        <button
+                            type="button"
+                            id="save-city-btn"
+                            class="save-city-btn"
+                            disabled
+                            aria-label="Save current city to favourites">
+
+                            ♡ Save City
+
+                        </button>
+
+                    </div>
+
+                    <p class="weather-condition">
+                        Weather information will appear here
+                    </p>
+
+                    <p class="current-temp">
+                        --°C
+                    </p>
+
+                    <p class="weather-time"></p>
+
+                </div>
+
+                <!-- WEATHER DETAILS -->
+
+                <div class="weather-details">
+
+                    <p id="wind-speed">
+                        💨 Wind Speed: --
+                    </p>
+
+                    <p id="humidity">
+                        💧 Humidity: --
+                    </p>
+
+                    <p id="feels-like">
+                        🌡️ Feels Like: --
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SEVEN DAY FORECAST -->
+
+        <section class="forecast-section">
+
+            <h2>7-Day Weather Forecast</h2>
+
+            <div
+                id="forecast-container"
+                class="forecast-container">
+
+                <!-- JavaScript creates forecast cards -->
+
+            </div>
+
+        </section>
+
     </main>
 
+    <!-- FOOTER -->
 
-    <section class="current-weather">
-        <h2>Current Weather </h2>
-        <div class="weather-card">
-            <div class="weather-info">
-                <h3 class="city-name">Hyderabad</h3>
-                <p class="weather-condition">Summer☀️</p>
-                <p class="current-temp">32°C</p>
+    <footer>
 
-            </div>
-            <div class="weather-details">
-                 <p>💨 Wind Speed: 12 km/h</p>
+        <p>
+            Weather Dashboard | Built by Harshith
+        </p>
 
-            <p>💧 Humidity: 45%</
+        <p>
+            Weather data powered by Open-Meteo API
+        </p>
 
-            </div>
+    </footer>
 
-        </div>
-    </section>
+    <!-- JAVASCRIPT -->
 
+    <script src="script.js"></script>
 
-<section class="forecast-section">
-
-    <h2>7-Day Weather Forecast</h2>
-
-    <div class="forecast-container">
-
-        <div class="forecast-card">
-            <h3>Monday</h3>
-            <p>☀️</p>
-            <p class="max-temp">32°C</p>
-            <p class="min-temp">24°C</p>
-        </div>
-
-        <div class="forecast-card">
-            <h3>Tuesday</h3>
-            <p>☁️</p>
-            <p class="max-temp">30°C</p>
-            <p class="min-temp">23°C</p>
-        </div>
-
-        <div class="forecast-card">
-            <h3>Wednesday</h3>
-            <p>🌧️</p>
-            <p class="max-temp">28°C</p>
-            <p class="min-temp">22°C</p>
-        </div>
-
-        <div class="forecast-card">
-            <h3>Thursday</h3>
-            <p>⛅</p>
-            <p class="max-temp">31°C</p>
-            <p class="min-temp">24°C</p>
-        </div>
-
-        <div class="forecast-card">
-            <h3>Friday</h3>
-            <p>☀️</p>
-            <p class="max-temp">33°C</p>
-            <p class="min-temp">25°C</p>
-        </div>
-
-        <div class="forecast-card">
-            <h3>Saturday</h3>
-            <p>🌦️</p>
-            <p class="max-temp">29°C</p>
-            <p class="min-temp">22°C</p>
-        </div>
-
-        <div class="forecast-card">
-            <h3>Sunday</h3>
-            <p>🌤️</p>
-            <p class="max-temp">30°C</p>
-            <p class="min-temp">23°C</p>
-        </div>
-
-    </div>
-
-</section>
-
-<script src="script.js"></script>
 </body>
 </html>
